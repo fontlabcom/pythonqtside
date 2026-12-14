@@ -4,7 +4,6 @@ this_file: src_docs/md/index.md
 
 # Pythonqtside
 
-
 `pythonqtside` supplies inventory-based Qt5 namespace routing for FontLab PythonQt.
 What runs unchanged, what is adapted and what is not supported is listed in the
 [compatibility guide](pythonqt-compatibility.md); completed work is in
@@ -35,7 +34,6 @@ AttributeError. Outside FontLab, Echopy's documentation declarations may load;
 constructing native classes raises NativeUnavailable. Names alone do not imply
 PySide-compatible callable properties, enums, overloads, ownership or callbacks.
 Those differences, full application ports and Qt6 are separately planned.
-
 
 ## Documentation map
 

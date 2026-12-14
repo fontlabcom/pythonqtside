@@ -1,6 +1,7 @@
 ---
 this_file: source_docs/superpowers/plans/embedded-app-runner.md
 ---
+
 # Embedded app runner implementation slice
 
 Parent authority: workspace issues/101.md R034–R036. This is one implementation
@@ -22,10 +23,10 @@ processes, font edits, corpus adaptation and deployment retain their full scope.
 ## Task 1: Retained unchanged-source PySide2 app runner
 
 Own pythonqtside src/, tests/, examples/, README/PLAN/TODO/WORK/CHANGELOG updates
-for this task only. Existing uncommitted _app_source.py/_app_native.py and their
+for this task only. Existing uncommitted \_app_source.py/\_app_native.py and their
 tests are seed work; integrate and review them rather than reverting them.
 
-Implement pythonqtside.run_app(path, *, parent=None) -> AppHandle. AppHandle.close()
+Implement pythonqtside.run_app(path, \*, parent=None) -> AppHandle. AppHandle.close()
 is idempotent and tears down only its owned UI, disconnects tracked native
 callbacks and retains immutable original/source/adaptation identity reports.
 Retain live execution/import globals until close; startup errors tear down owned
@@ -42,7 +43,7 @@ the original import implementation. Preserve unrelated global modules/path/cwd/a
 
 Keep all routed native class identities. Automatically reuse the existing host
 application when the source constructs QApplication/QCoreApplication and uses
-instance(), exec()/exec_(), sys.exit(app.exec_()). Return zero from embedded
+instance(), exec()/exec\_(), sys.exit(app.exec\_()). Return zero from embedded
 global-loop calls; catch only successful top-level SystemExit (None/0), propagate
 nonzero termination. Application quit/exit/closeAllWindows must close this handle's
 UI, never quit FontLab or close its windows. Declare an explicit application proxy

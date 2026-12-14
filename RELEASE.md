@@ -9,10 +9,10 @@ Release: https://github.com/fontlabcom/pythonqtside/releases/tag/v0.2.0
 Code commit: `73e4a423ad79837fd8e192b1a475d386f1d4ac0d`. The annotated tag is unchanged; this document is
 completion evidence added after actual publication.
 
-| Asset | SHA256 |
-| --- | --- |
+| Asset                                                                                                                                          | SHA256                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [pythonqtside-0.2.0-py3-none-any.whl](https://github.com/fontlabcom/pythonqtside/releases/download/v0.2.0/pythonqtside-0.2.0-py3-none-any.whl) | `fb3890aedf0f2ef6af3fa1501c410aee2594e5cba0fb17d9ea8c54035dfc0c9d` |
-| [pythonqtside-0.2.0.tar.gz](https://github.com/fontlabcom/pythonqtside/releases/download/v0.2.0/pythonqtside-0.2.0.tar.gz) | `d6fed520bb7e3ad07ea1ec438d63b4a1a1b9772a09cbe930f987fd654aa6f3fc` |
+| [pythonqtside-0.2.0.tar.gz](https://github.com/fontlabcom/pythonqtside/releases/download/v0.2.0/pythonqtside-0.2.0.tar.gz)                     | `d6fed520bb7e3ad07ea1ec438d63b4a1a1b9772a09cbe930f987fd654aa6f3fc` |
 
 Published checksum asset: https://github.com/fontlabcom/pythonqtside/releases/download/v0.2.0/SHA256SUMS
 

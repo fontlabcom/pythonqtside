@@ -86,7 +86,7 @@ TODO row now holds only the modal-pick check.
   folder; the link target is never written. A directory where a script file
   belongs is still refused.
 - Required packages are installed on every run. Packages that no package
-  index carries (the fontlab-* packages, pythonqtside) are installed from
+  index carries (the fontlab-\* packages, pythonqtside) are installed from
   checkouts beside this one through their own `install.vfpy`, once per run
   and safe against cycles. uv receives every other requirement, so version
   ranges, markers and extras are enforced. Without uv, sibling checkouts are
@@ -114,9 +114,9 @@ Prepared repository-specific organization, test and MVP/delivery guidance from c
 
 The broad old pause is scoped to Issue123; no standaloneQt6 observation establishes hostQt6. All distribution and actual supported-binding/QFileDialog/overload/property/ownership requirements remain open. Historical passing results retain their dated source and acceptance scope in the entries above and original history below. This documentation change creates no new runtime acceptance.
 
----
-this_file: CHANGELOG.md
----
+______________________________________________________________________
+
+## this_file: CHANGELOG.md
 
 ## 2026-11-03 — installer options, licence and cleanup
 
@@ -128,6 +128,7 @@ this_file: CHANGELOG.md
 ## 2026-11-03 — install.vfpy fixes from runs inside FontLab 9
 
 Verified by installing all nine packages inside FontLab 9 (Python 3.11.6, arm64).
+
 - Dependencies with console scripts (glyphsLib, fontTools) failed: uv writes them to
   `site-packages/../../../bin`, which resolves through the venv link to the FontLab
   folder. `bin`, `share` and `include` there now link back into `.venv`.
@@ -171,6 +172,7 @@ tree or an untagged HEAD) and `install.vfpy` (editable install into FontLab's ve
 from inside FontLab). Version stays hatch-vcs from `vX.Y.Z` tags.
 
 <!-- workspace-handoff:2026-11-03 -->
+
 ## 2026-11-03 — documentation handoff for November 2–3
 
 No new November 2–3 runtime delivery is attributed here; standalone Qt6 tests elsewhere do not add a Qt 6 backend inside FontLab.
@@ -185,6 +187,7 @@ no runtime source, installation, native session, branch/ref, release or site was
 changed by this documentation maintenance. Source/archive/ordinary/native and
 promotion acceptance remain separate claims. Detailed workspace evidence is
 recorded in the root CHANGELOG and retained verification reports.
+
 <!-- /workspace-handoff -->
 
 # Changes
@@ -199,8 +202,7 @@ recorded in the root CHANGELOG and retained verification reports.
 - `QFileDialog.getOpenFileName`, `getSaveFileName` and `getOpenFileNames` now return
   `(path, "")` / `(paths, "")` in `run_app` sources and `compat.pyside_method`, as PySide2
   does; `path, _ = ...` no longer fails. Keywords map to positions. PySide2's
-  `(parent, caption, dir, filter, options)` reaches native as `(parent, caption,
-  dir, filter, "", options)`: `selectedFilter`, an out-parameter PythonQt cannot
+  `(parent, caption, dir, filter, options)` reaches native as `(parent, caption, dir, filter, "", options)`: `selectedFilter`, an out-parameter PythonQt cannot
   fill, is inserted as `""` before `options` (final review H1 fixed a version that
   read the fifth PySide2 argument as `selectedFilter` and dropped `options`). A
   `selectedFilter=` keyword raises TypeError, as PySide2 has no such parameter.
@@ -274,7 +276,6 @@ before FontLab ships Qt 6.
 
 PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/optional arguments, stored and super() native calls, signals, model/view, UI loader, painter, timers, lifetime; native acceptance passed on FontLab 9.0.9783 (issues 101/104/106). Release review X5 + X6 fix APPROVE; native evidence verification/issue-106/evidence/pythonqtside-native/.
 
-
 - Release-gate fixes (issue 106, X5/X6): the owned-font acceptance driver uses
   `fontlab.MainWindow()` and disables GC around `findChildren()`, restoring the
   previous state in `finally`. Captured positional native methods now share the
@@ -292,6 +293,7 @@ PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/
   native methods); an aliased or captured signal's owner is recovered from the
   signal itself (its GC referent matching the id in its repr), so borrowed
   senders also get the overload matching the callback.
+
 - Review fixes (issue 104, R-L4-review.md): an untracked `disconnect(cb)` reaches
   PythonQt again (native-slot guard kept); objects built with keywords are owned
   before property/signal keywords apply; keyword mapping now covers
@@ -304,8 +306,10 @@ PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/
   unsupported features, crash landmines, native acceptance command), shipped in
   the sdist. Wheel and sdist checked natively: all seven fixtures pass from the
   extracted artifacts (workspace evidence `pqs-g04/artifacts/`).
+
 - Owned-font fixture (`examples/fixtures/font_edit`, `run_native_font.py`):
   natively accepted (edit, Edit > Undo/Redo, save, independent VFJ parse, reopen).
+
 - Fixture runners follow the workspace sys.path rule: each checkout src first,
   packages purged, `__file__` asserted under its src, sys.path restored.
 
@@ -318,6 +322,7 @@ PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/
   for constructors. Constructor keywords naming a Qt property or signal are set or
   connected after construction (tracked in `run_app`). `_differences.json`
   (schema 2) records the native keyword measurement. Natively accepted.
+
 - Unchanged-app fixtures and the adapters they needed (issue 104, natively
   accepted): seven owned PySide2 apps in `examples/fixtures/` with a host-side
   runner (`run_native.py`). `run_app` now forwards native-slot connections through
@@ -327,12 +332,14 @@ PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/
   wraps QFlags arguments where an enum overload would win (`_flags.json`,
   `QDialogButtonBox(Ok | Cancel)`), converts `bytes(QByteArray)`, owns
   `QUiLoader.load()` results and skips owned objects Qt already deleted.
-- After `close()`, app code that still runs raises `RuntimeError: The embedded
-  application handle is closed` at its first adapted call instead of a
+
+- After `close()`, app code that still runs raises `RuntimeError: The embedded application handle is closed` at its first adapted call instead of a
   `NameError` on an internal name; signal records keep their sender, and close
   skips senders Qt already deleted.
+
 - Fix: a killed owned QProcess is no longer reported as "did not stop" when
   `waitForFinished` returns false after `errorOccurred(Crashed)`.
+
 - Native getter measurement (issue 104): all 4,624 measured PySide2 getter names
   on 181 classes are Qt properties covered by the `indexOfProperty` gate; recorded
   in `_differences.json` `callable_accessors.native`.
@@ -369,23 +376,29 @@ PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/
   class receivers; omitted Qt-defaulted parameters before the slot are filled.
   Keyword calls and explicit `BoolResult` calls stay native. Behaviour change:
   `QMatrix4x4().inverted()` now returns a tuple.
+
 - The inventory records all PySide2 overloads (with a static marker) for
   tuple-returning methods (3,607,692 bytes). The analysis checks that the native
   overloads declare the out-parameter, and reports `QHostAddress.toIPv4Address` as
   an ambiguous PySide2 overload.
+
 - `QFontDialog.getFont` stays native (`stub_runtime_mismatch`): PySide2 returns
   `(ok, font)` at runtime, not the annotated `(QFont, bool)`. The analysis now also
   requires native overloads to agree on the parameters before the out slot.
+
 - The adapter now loads the small generated `_out_parameters.json` instead of the
   whole `_differences.json` report.
+
 - The error-propagation test now runs through the adapter rather than a Python
   override.
 
 - Record PySide2 tuple results, native parameter lists and native bool predicates
   in the inventory (3,535,243 bytes, deterministic).
+
 - Add `pythonqtside.tooling.differences` and `_differences.json`: getter/attribute,
   missing-enum, out-parameter and constructor-keyword categories with counts, top
   classes and explicit adapter/unsupported tables.
+
 - Adapt PySide2 `QTransform.inverted()`/`QMatrix.inverted()` to `(value, ok)` using
   native `isInvertible()` in `run_app` sources and the opt-in
   `pythonqtside.compat.pyside_method`. Arguments pass through natively; the other
@@ -394,36 +407,49 @@ PySide2-compatible Qt layer for FontLab's PythonQt: adapters for enums, keyword/
 - Add a reproducible AST/ZIP inventory joining PySide2 5.15.2.1 and captured
   PythonQt declarations with input hashes, availability, member/enum differences
   and constructor arities. Unrecorded host versions remain null.
+
 - Drive all eight namespace families from that join, including relocated QtCore
   models and private QObject, with precise missing/wrong-family/unknown errors.
   Preserve native identities, extensions and existing run_app behavior.
+
 - Regenerate the QtWidgets intersection: 200 names become 195 after removing the
   empty Object helper and four classes absent from the native capture.
+
 - Add host-independent extraction/integrity/determinism fixtures and exhaustive
   committed-route identity/error checks; native acceptance remains pending.
 
 - Add retained `run_app()`/`AppHandle` for unchanged PySide2 source, private local
   imports, immutable provenance and scoped ownership/callback cleanup.
+
 - Reuse FontLab's existing application through an explicit lifecycle proxy;
   reject application subclasses and unscoped application operations/settings.
+
 - Adapt metadata-confirmed native getter and super calls while preserving Python
   call order, frame builtins, source filenames and line locations.
+
 - Add an owned Apache-2.0 standalone PySide2 example and external native acceptance
   driver. Full models/views/forms/async/corpus compatibility remains unverified.
+
 - Recognize the measured native QtCore.Signal wrapper by exact class identity,
   track borrowed signal callbacks and verify disconnection before widget deletion.
+
 - Match distinct native Signal wrappers by confirmed backend equality when
   removing manual-disconnect records; preserve independent borrowed reconnections.
+
 - Track captured native Signal connect/disconnect aliases using measured C-bound
   method metadata; preserve ordinary callable/frame behavior and single tracking
   for direct calls.
 
 - Added adapter architecture, phased compatibility tests and Qt6 transition plan based on upstream documentation and live FontLab observations.
+
 - Verified native custom-widget signal connection, emission and disconnection in the running FontLab host.
 
 - Add modern hatch-vcs package, lazy namespace imports and explicit scope docs.
+
 - Verify standalone identity/error tests and installed native alias/Qt smoke.
+
 - Route QtWidgets by verified upstream inventory and alias actual private QObject.
+
 - Keep full PySide behavior adaptation and Qt6 tasks unchecked in the plan.
 
 ## v0.2.0 publication verified
@@ -458,7 +484,6 @@ No open tasks (all moved to CHANGELOG.md on 2026-10-15).
 
 Added the product-specific light ProperDocs/MaterialX source/generated site and every-main source/output qualification workflow without private Pages operations. Pythonqtside preserves and relocates its authored compatibility guide and private planning source, updates the sdist path and verifies actual archive contents. Runtime products and native acceptance are unchanged.
 
-
 ## 2026-11-07 — Exact frontend notices and English search assets
 
 Added exact upstream frontend notices and source-map provenance for the existing MaterialX 10.1.8 payload. Explicit English configuration and a small build hook reject language, corpus, reference, asset-set or hash drift before omitting the 35 unused language helpers. All nine retained core assets, original product legal files, guides, catalogue rows, media, runtime and dependency/build locks are preserved.
@@ -467,7 +492,6 @@ The strict site build and all 35 documentation tests pass. The complete new hook
 
 Private Pages configuration, grants, requests and publication remain owner-held; this source follow-up adds none.
 No product release or installation is claimed. Prior ordinary artifacts remain bound to their recorded revisions; a later Git revision changes genuine hatch-vcs metadata. Full current source archives include these documentation additions; no unchanged-sdist or whole-wheel identity is asserted. Native acceptance and owner installation remain separate.
-
 
 ## 2026-11-07 — installed icon path-tuple inventory refinement
 

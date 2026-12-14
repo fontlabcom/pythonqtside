@@ -17,8 +17,6 @@ Copied the reviewed shared installer exactly: dependency constraints and managed
 
 Focused checks: 4 passed, 2 deselected in 1.30s. This qualifies the local source candidate only. Independent review, combined-main/full delivery gates, genuine release/downloads, installed provider closure and admitted FontLab/native workflows remain separate. No owner-folder installation or native operation ran.
 
-
-
 # Work in progress
 
 ## 2026-11-14 — Functional work order documented

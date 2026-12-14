@@ -7,6 +7,7 @@
 It uses a subclass, a layout, a signal connection and the (path, filter) result of
 QFileDialog.getOpenFileName, which PythonQt returns as a bare path.
 """
+
 from PySide2 import QtWidgets
 
 

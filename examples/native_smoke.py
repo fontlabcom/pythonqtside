@@ -1,10 +1,16 @@
 # this_file: examples/native_smoke.py
 """Run inside FontLab; no second application or open-font changes."""
+
 from pythonqtside import QtCore, QtWidgets
 from PythonQt import private
+
 assert QtCore.QObject is private.QObject
+
+
 class Emitter(QtCore.QObject):
     fired = QtCore.Signal(int)
+
+
 parent = QtWidgets.QWidget()
 child = Emitter(parent)
 try:

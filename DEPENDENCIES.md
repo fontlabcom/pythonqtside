@@ -6,7 +6,6 @@ this_file: DEPENDENCIES.md
 
 Only conditional installer requirements use `packaging==26.3` in an external uv-managed Python environment. FontLab itself imports only the standard library; no permanent project dependency was added. An unavailable helper fails before sibling execution.
 
-
 # Dependencies
 
 - `fontlab-echopy>=0.1.0`: canonical PythonQt facades (`fontlab_echopy.PythonQt.*`)
@@ -16,7 +15,7 @@ Only conditional installer requirements use `packaging==26.3` in an external uv-
   another Qt binding; no QApplication is created.
 - PySide2 5.15.2.1: reference metadata only. The SHA-verified wheel's stubs give API
   names, keyword tables and constructor arities. It is never imported or installed:
-  its wheels require Python <3.11.
+  its wheels require Python \<3.11.
 - Python standard library ast/zipfile/hashlib/json: inventory extraction, identity
   verification, deterministic JSON.
 - hatchling/hatch-vcs: wheel/sdist and Git-tag versions. pytest: tests.

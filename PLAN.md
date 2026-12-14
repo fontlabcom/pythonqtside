@@ -13,8 +13,6 @@ macOS/Windows use when the serialized guard is available. Preserve owner files.
 
 Review the exact shared-installer candidate against fresh main, run the required combined package gates, and qualify genuine release/archive/download inputs. Preserve the existing package-specific dependency and distribution contracts. Then qualify the coherent provider/consumer and Script/Extension cohort through the admitted root installer and native lane; source checks do not establish those outcomes. Keep every existing ownership, native, publication and paused-work limit.
 
-
-
 # Forward plan
 
 ## Functional work order — 2026-11-14

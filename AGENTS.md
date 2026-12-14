@@ -44,7 +44,6 @@ Record deferred checks and known limits plainly. Do not call untested native, in
 
 Choose the next substantial useful feature or shared fix and carry its affected providers and consumers together. Timebox supporting investigation; once focused checks establish a usable increment, continue functionality work. Queue detailed testing for a later pass with its concrete remaining checks instead of letting test infrastructure displace product delivery.
 
-
 ## Live font testing in FontLab (owner instruction, 2026-11-10)
 
 Test, verify and edit in the font that is open in FontLab 9. Don't hold back

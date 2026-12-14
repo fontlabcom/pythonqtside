@@ -102,12 +102,12 @@ the small runtime table
 which is the only file the out-parameter adapter loads. The report covers four categories for
 routed classes:
 
-| Category | Measured | Adapter |
-| --- | --- | --- |
-| PySide2 getter vs native attribute | 5,364 names, 228 classes; natively 4,624 measured, all Qt properties | zero-arg getter, gated by `metaObject().indexOfProperty()` |
-| Enum members absent natively | 2,679 names, 125 classes; 1,381 opaque nested enums | none |
-| Tuple results from out-parameters | 259 methods | 39: 2 by native predicate, 37 by `PythonQt.BoolResult` |
-| Keyword arguments | every native constructor and method rejects them (FontLab measurement) | `_keywords.json`: PySide2 names mapped to positions |
+| Category                           | Measured                                                               | Adapter                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------- |
+| PySide2 getter vs native attribute | 5,364 names, 228 classes; natively 4,624 measured, all Qt properties   | zero-arg getter, gated by `metaObject().indexOfProperty()` |
+| Enum members absent natively       | 2,679 names, 125 classes; 1,381 opaque nested enums                    | none                                                       |
+| Tuple results from out-parameters  | 259 methods                                                            | 39: 2 by native predicate, 37 by `PythonQt.BoolResult`     |
+| Keyword arguments                  | every native constructor and method rejects them (FontLab measurement) | `_keywords.json`: PySide2 names mapped to positions        |
 
 The getter row was measured in FontLab 9 (issue 104, workspace evidence
 `pqs-g04/getters/`): on 181 default-constructed classes, every one of the 4,624
@@ -116,8 +116,7 @@ them; none is already callable natively, none falls through. The other 740 names
 belong to 47 classes that were skipped (application, clipboard, printing, GL,
 platform dialogs) or have no default constructor; PythonQt exposes no
 `staticMetaObject` to inspect them without an instance. The gate checks the live
-instance at call time either way. Outside `run_app`, `compat.pyside_method(widget,
-"windowTitle")()` uses the same gate. The measurement never reads property values:
+instance at call time either way. Outside `run_app`, `compat.pyside_method(widget, "windowTitle")()` uses the same gate. The measurement never reads property values:
 reading `currentFrame` on an empty `QSvgRenderer` segfaults FontLab.
 
 An out-parameter method is adapted only when PySide2 returns `(value, bool)` and
@@ -239,8 +238,7 @@ Unbound instance-method calls such as `QTransform.inverted(t)` or
 ### Keyword arguments (issue 104)
 
 FontLab's PythonQt rejects every keyword argument to a native constructor or
-method: `QLabel("Name", parent=window)` raises `ValueError: ... called slot does
-not support kwargs` (measured on QWidget, QLabel, QPushButton, QDialog, QTimer,
+method: `QLabel("Name", parent=window)` raises `ValueError: ... called slot does not support kwargs` (measured on QWidget, QLabel, QPushButton, QDialog, QTimer,
 QLineEdit, QVBoxLayout, QColor, QSize, `setText`, `resize`, `setProperty` and the
 static `QColor.fromRgb`; workspace evidence `pqs-g04/probe_keywords.json`).
 
@@ -360,8 +358,7 @@ raises `ValueError: Trying to call 'setText' on a destroyed QLabel object` (ther
 is no `QtCore.QPointer`; this check is the validity test). After `handle.close()`
 an emission from a still-living object reaches no app callback, owned objects are
 gone by the next call, timers stop and processes are killed. App code that still
-runs after close (a Python object the host kept) raises `RuntimeError: The
-embedded application handle is closed` at its first adapted call, or `NameError`
+runs after close (a Python object the host kept) raises `RuntimeError: The embedded application handle is closed` at its first adapted call, or `NameError`
 when it first reads a module global, because close releases the app's globals.
 
 ## Running existing applications

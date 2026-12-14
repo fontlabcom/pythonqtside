@@ -162,8 +162,8 @@ set_easing({prefix}QEasingCurve.OutElastic)
 def test_flags_when_call_direct_or_captured_then_flags_class(tmp_path, keywords):
     arguments = (
         'None, "t", "q", '
-        f'{"buttons=" if keywords else ""}QMessageBox.Ok | QMessageBox.Cancel, '
-        f'{"defaultButton=" if keywords else ""}QMessageBox.Ok'
+        f"{'buttons=' if keywords else ''}QMessageBox.Ok | QMessageBox.Cancel, "
+        f"{'defaultButton=' if keywords else ''}QMessageBox.Ok"
     )
     _run(
         tmp_path,
@@ -200,7 +200,7 @@ animation.setEasingCurve(QEasingCurve.OutElastic)
 """,
     )
     assert ns["result"] == (42, True), "super call keeps the out-parameter adapter"
-    easing, = ns["animation"].received
+    (easing,) = ns["animation"].received
     assert type(easing) is QEasingCurve and easing.value == 30, (
         "super call converts the enum even when a Python override exists"
     )
