@@ -2,6 +2,18 @@
 this_file: WORK.md
 ---
 
+## 1.1.19 — 2026-12-23
+
+Prepared the release notes and checked the user and maintainer guides against
+`25921e1`. Regenerated both adapter JSON files in a temporary directory and
+compared them byte for byte with the clone. All 29 focused adapter and dialog
+tests passed. All seven site tests passed against the authored Markdown and
+retained generated site.
+
+Earlier records cover the installer smoke checks and the host-free wheel checks.
+Current native and installed checks, Windows and light-theme checks, release
+archives, main documentation CI and publication remain open. See [TODO.md](TODO.md).
+
 ## 2026-11-18 — Issue 271 generated installer candidate
 
 Regenerated `install.vfpy` with Instamix 1.0.18, preserving project declarations and

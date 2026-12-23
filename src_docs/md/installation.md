@@ -6,9 +6,10 @@ this_file: src_docs/md/installation.md
 
 ## Install in FontLab
 
-Open the checkout's `install.vfpy` in FontLab 9.1 or later, then restart FontLab.
+Open and run the checkout's `install.vfpy` in FontLab 9 with PythonQt and Python 3.11.
 The installer uses [Instamix](https://github.com/fontlabcom/fontlab-python-instamix)
 to install Pythonqtside and its dependencies in FontLab's Python environment.
-It fetches Instamix from PyPI if needed. The extension ID is `com.fontlab.pythonqtside`.
+It can reuse a compatible Instamix installation or load a local build. PyPI is
+the fallback. The extension ID is `com.fontlab.pythonqtside`.
 
-See the [overview](index.md) for a first script and [development and limits](development-and-limits.md#running-existing-applications) for offline tests.
+See [development and limits](development-and-limits.md#running-existing-applications) for test setup.

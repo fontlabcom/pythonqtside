@@ -2,9 +2,18 @@
 this_file: CHANGELOG.md
 ---
 
-## 2026-12-23 — PythonQt compatibility
+## 1.1.19 — 2026-12-23
+
+### 2026-12-23 — PythonQt compatibility
 
 Restored reproducible adapter JSON without changing values, corrected the setup and file picker guides, and retired the old runner plan and duplicate tasks.
+
+- Ignored local `coverage.json` reports.
+- Documented the Python floor, native fixture requirements and installer fallback.
+- Retained the file picker adapter. Existing tests covered tuple results and
+  argument mapping with test doubles.
+- Recorded the shared installer source integration already present on main
+  (`a9cf4d3`). Kept delivery and native qualification open.
 
 ## 2026-11-18 — Issue 271 installer source alignment
 

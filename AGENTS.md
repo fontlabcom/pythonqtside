@@ -16,11 +16,11 @@ Record deferred checks and known limits plainly. Do not call untested native, in
 
 Choose the next substantial useful feature or shared fix and carry its affected providers and consumers together. Timebox supporting investigation; once focused checks establish a usable increment, continue functionality work. Queue detailed testing for a later pass with its concrete remaining checks instead of letting test infrastructure displace product delivery.
 
-## Current scope — 2026-11-05
+## Compatibility and unresolved work
 
-Issue 230 documentation reconciliation is current. Issue 123 remains paused. The qualified Issue 207 isolated candidate is separate from canonical source, installed artifacts, native acceptance and publication. Reconcile that candidate with later work before integration. Issue 210 specifies future architecture; Issue 211 retains unfinished follow-up checks. Retained dated receipts describe their original source and acceptance surface only.
+The Issue 230 documentation reconciliation was recorded on 2026-11-05. Issue 123 remains paused. The qualified Issue 207 isolated candidate is separate from canonical source, installed artifacts, native acceptance and publication. Reconcile that candidate with later work before integration. Issue 210 specifies future architecture; Issue 211 retains unfinished follow-up checks. Retained dated receipts describe their original source and acceptance surface only.
 
-Canonical source inspected for this proposal: `1af6f8bd2d54`. This is a dated source observation, not an installed or native acceptance claim.
+The historical Issue 230 proposal inspected `1af6f8bd2d54` for source evidence only.
 
 Keep inventories and routing matched to actual PythonQt/Echopy captures; never infer native Qt 6 support from standalone PySide6 tests.
 
@@ -28,9 +28,17 @@ Qualify QFileDialog tuple adaptation, overloads, properties, virtuals and owners
 
 ## Organization and checks
 
-`src/pythonqtside/` contains namespace routing and inventory tooling; `examples/` supplies compatibility demonstrations; `tests/` checks routing; `src_docs/md/pythonqt-compatibility.md` defines supported and unsupported behavior.
+`src/pythonqtside/` contains namespace routing and the app runner. Inventory and
+adapter generators are in `src/pythonqtside/tooling/`. `examples/` contains runnable
+fixtures. `tests/` covers routing, adapters, the runner and packaging.
+`src_docs/md/pythonqt-compatibility.md` defines the compatibility limits.
 
-Prepare a development environment with pytest and a matching Echopy package as described in README, then run `./test.sh` (`uv run --no-sync python -m pytest`). Host-targeted checks use arm64 Python 3.11; the README Python 3.12 environment is for offline development only.
+The package requires Python 3.11 or later and `fontlab-echopy>=0.1.0`. Set up
+the README development environment with `pytest>=8` and matching Echopy, then
+run `./test.sh` (`uv run --no-sync python -m pytest`). The README's Python 3.12
+environment is for tests outside FontLab. Run native checks in FontLab's Python
+3.11, with arm64 on Apple Silicon. In the separate docs environment run
+`python -m unittest discover -s tests_docs -v` after the docs build.
 
 ## Live font testing in FontLab (owner instruction, 2026-11-10)
 
@@ -70,7 +78,9 @@ installing into its user folder or publishing a site.
 
 ## Private source/build-only documentation
 
-Author pages under `src_docs/md` and use the separate hash-locked docs environment with `sh src_docs/build.sh`. Generated `docs` is immutable output. The main workflow qualifies direct source/output lineage and full ignored-output parity. Twelve private P/L operations remain owner-held; no Pages request or permission belongs here. Preserve runtime sources and native boundaries.
+Author pages under `src_docs/md`. Run `sh src_docs/build.sh` with the separate
+Python 3.13 environment from `src_docs/requirements.txt` on PATH. The script runs
+a strict ProperDocs build. Generated `docs` is immutable output. The main workflow qualifies direct source/output lineage and full ignored-output parity. Twelve private P/L operations remain owner-held; no Pages request or permission belongs here. Preserve runtime sources and native boundaries.
 
 ## Integration rounds
 

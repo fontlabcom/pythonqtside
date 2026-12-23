@@ -10,7 +10,10 @@ this_file: src_docs/md/development-and-limits.md
 PySide2 module stubs with nine captured PythonQt stubs, including private and
 combined Qt. It records 648 class declarations, availability, member differences,
 constructor arities, enum differences and SHA256 identities for all 21 inputs.
-Regenerate it and `_qtwidgets.json` from the read-only sibling Echopy checkout:
+Set up the development environment below before running the inventory tools from
+the repository root. Regenerate the inventory and `_qtwidgets.json` from the
+sibling Echopy checkout. Its `.cache/upstream` must hold the pinned PySide2 wheel
+and `pyside-manifest.json`.
 
 ```sh
 uv run --no-sync python -m pythonqtside.tooling.inventory --echopy ../fontlab-echopy
@@ -22,18 +25,18 @@ the wheel. The report is 3,607,692 bytes. The widget list changed from 200 to 19
 `Object` is an empty stub helper; `QAccessibleWidget`, `QColormap`,
 `QStyleOptionComplex` and `QTreeWidgetItemIterator` also have no native match.
 
-Echopy's provenance omits `native_host`, so in `_inventory.json` `fontlab_version`,
-`python_version` and `qt_version` are explicitly `null`. Nested native enum types
+The committed inventory records `null` for `fontlab_version`, `python_version`
+and `qt_version` because those values were absent from the capture metadata. Nested native enum types
 are opaque; their membership remains unknown. Extra uppercase native attributes
 are labelled enum candidates, not confirmed values. Constructor shapes describe
 declarations, not working overloads. Inherited declarations within the eight
 families are included; getter/attribute matches still require native checks.
 Errors distinguish unavailable PySide2 names, names owned by another family and
-unknown names. Native verification remains the orchestrator's gate.
+unknown names.
 
-## Measured adapters (phase 3)
+## Measured adapters
 
-`python -m pythonqtside.tooling.differences` reads only `_inventory.json` and
+`uv run --no-sync python -m pythonqtside.tooling.differences` reads only `_inventory.json` and
 writes two deterministic files: the report
 `_differences.json` and
 the small runtime table
@@ -48,8 +51,7 @@ routed classes:
 | Tuple results from out-parameters  | 259 methods                                                            | 39: 2 by native predicate, 37 by `PythonQt.BoolResult`     |
 | Keyword arguments                  | every native constructor and method rejects them (FontLab measurement) | `_keywords.json`: PySide2 names mapped to positions        |
 
-The getter row was measured in FontLab 9 (issue 104, workspace evidence
-`pqs-g04/getters/`): on 181 default-constructed classes, every one of the 4,624
+In FontLab 9, on 181 default-constructed classes, each of the 4,624
 names is a Qt property of the instance, so the `indexOfProperty` gate covers all of
 them; none is already callable natively, none falls through. The other 740 names
 belong to 47 classes that were skipped (application, clipboard, printing, GL,
@@ -84,7 +86,9 @@ every native overload declares one bool out-parameter (`ok`, `invertible` or
 
 The generic adapter excludes 220 methods. A separate adapter returns
 `(path, "")` or `(paths, "")` for the three QFileDialog file pickers because
-PythonQt cannot report the selected filter. Of the 220 methods,
+PythonQt returns bare paths. For multiple selection, the adapter returns a list
+of paths. If a single-file picker already returns a pair, the adapter keeps it.
+Of the 220 methods,
 106 lack a native method, 112 return several values or no flag (`getRgb`,
 `QFileDialog.getOpenFileName`), 1 is ambiguous and 1 contradicts its stub.
 `QHostAddress.toIPv4Address` also has a same-arity PySide2 overload that returns
@@ -92,16 +96,14 @@ a plain int. `QFontDialog.getFont` is annotated `(QFont, bool)`, but PySide2
 returns `(ok, font)` at runtime, and the native `(ok, parent)` overload is not in
 the stub, so it stays native.
 
-Behaviour change from phase 3: `QMatrix4x4().inverted()` now returns a tuple.
-
-### Implicit enum to value-class conversions (phase 3c)
+### Implicit enum to value-class conversions
 
 PySide2 converts an enum to a value type implicitly: `setEasingCurve(QEasingCurve.OutElastic)`
 calls `QEasingCurve(OutElastic)` first. FontLab's PythonQt does not: that call
 raises "wrong arguments: (30,)", and `QTcpServer().listen(QHostAddress.LocalHost, 0)`
 finds no overload. Passing `QEasingCurve(...)` or `QHostAddress(...)` works.
 
-`python -m pythonqtside.tooling.conversions --echopy ../fontlab-echopy` writes
+`uv run --no-sync python -m pythonqtside.tooling.conversions --echopy ../fontlab-echopy` writes
 `_implicit_conversions.json`. `_inventory.json` keeps parameter names but no annotations, so
 the command reads the PySide2 wheel stubs and native stubs that the inventory
 pins. It stops if any SHA256 differs from the inventory's `inputs`, and takes
@@ -121,7 +123,7 @@ class routing and native enum layout from the inventory.
   `setEasingCurve` on QVariantAnimation, QPropertyAnimation and QTimeLine,
   `QTcpServer.listen`, `setCursor` on every widget class, `QPixmap.fill`,
   `setPalette` and the static `setOverrideCursor`.
-- Exclusions are decided per call arity (phase 3d). A position is excluded at an
+- Exclusions depend on the argument count. A position is excluded at an
   argument count when a PySide2 overload accepting that count takes an enum or
   int there (18), or `float` or a numeric sequence that an int-like enum could
   match (2: `QOpenGLShaderProgram`/`QGLShaderProgram.setAttributeValue`). In
@@ -175,23 +177,23 @@ the explicit base-method fallback; Python base methods keep their own behaviour.
 Unbound instance-method calls such as `QTransform.inverted(t)` or
 `QLocale.toInt(locale, s)` remain native and return PythonQt's single value.
 
-### Keyword arguments (issue 104)
+### Keyword arguments
 
 FontLab's PythonQt rejects every keyword argument to a native constructor or
 method: `QLabel("Name", parent=window)` raises `ValueError: ... called slot does not support kwargs` (measured on QWidget, QLabel, QPushButton, QDialog, QTimer,
 QLineEdit, QVBoxLayout, QColor, QSize, `setText`, `resize`, `setProperty` and the
-static `QColor.fromRgb`; workspace evidence `pqs-g04/probe_keywords.json`).
+static `QColor.fromRgb`).
 
-`python -m pythonqtside.tooling.keywords --echopy ../fontlab-echopy` writes
+`uv run --no-sync python -m pythonqtside.tooling.keywords --echopy ../fontlab-echopy` writes
 `_keywords.json` from the
 pinned PySide2 and native stubs, verified against the inventory's SHA256 inputs.
 It lists the PySide2 parameter names of every constructor and method overload of
 the 535 routed classes, and 450 gap defaults: Qt 5.15 declaration defaults quoted
 in Echopy's native docstrings when they are `nullptr`, `QString()`, `true`/`false`,
 a number or `Class::Member` of a routed class, plus the BoolResult adapter's
-defaults. 220 tuple-returning methods are left out of the keyword table (the three QFileDialog pickers are adapted separately, see `src_docs/md/pythonqt-compatibility.md`) because PySide2 drops their
+defaults. 220 tuple-returning methods are left out of the keyword table (the three QFileDialog pickers are adapted separately) because PySide2 drops their
 out-parameters, so its positions differ from the native ones
-(`QFileDialog.getSaveFileName`'s `options` is native position 5, not 4); the 39
+(`QFileDialog.getSaveFileName` takes `options` as its sixth native argument); the 39
 adapted ones stay.
 
 A keyword call becomes positional when exactly one positional form fits. A
@@ -209,7 +211,7 @@ instance and static methods, `super().method(...)` (also when PythonQt's `super(
 misses the native method; a `base = super().method` load reaches the native base),
 and a native method stored first and called later with keywords. Mapped calls then pass through the out-parameter and
 conversion adapters, so `QLocale().toInt(s="42")` returns `(42, True)`. Signal
-`connect`/`disconnect`/`emit` are never wrapped. In `run_app` only call sites
+`connect`, `disconnect` and `emit` bypass keyword mapping. In `run_app` only call sites
 that pass keywords consult the table, which loads on the first such call.
 Outside `run_app`:
 
@@ -219,17 +221,13 @@ label = compat.pyside_construct(QLabel, "Name", parent=window)
 compat.pyside_method(label, "resize")(w=120, h=30)
 ```
 
-Native acceptance (FontLab 9.0.9780, `pqs-g04/keywords/`, re-run on the final
-code in `pqs-g04/regression/final/keywords.json`): an unchanged app
-with all of the forms above, including `QLabel(alignment=Qt.AlignCenter)`,
+In FontLab 9.0.9780, an unchanged app used all of the forms above, including `QLabel(alignment=Qt.AlignCenter)`,
 `QLineEdit(placeholderText=...)`, `QTimer(interval=50, singleShot=True)` and
-`QColor.fromRgb(r=10, g=20, b=30)` (alpha from the Qt default), ran and closed
-with no cleanup errors.
+`QColor.fromRgb(r=10, g=20, b=30)` (alpha from the Qt default). It closed without cleanup errors.
 
-### Signals, flags and buffers (issue 104)
+### Signals, flags and buffers
 
-Measured in FontLab 9 (workspace evidence `pqs-g04/fixtures/`); `run_app` adapts
-each one:
+`run_app` adapts these behaviours measured in FontLab 9.
 
 - **Native-slot connections.** PythonQt passes every signal argument to a native
   slot, so `button.clicked.connect(label.clear)` fails ("wrong number of
@@ -247,7 +245,7 @@ each one:
   (overloads come from `signal.parameterTypes()`) and undoes that on disconnect.
 - **QFlags against enum overloads.** `QDialogButtonBox.Ok | QDialogButtonBox.Cancel`
   is a plain int, and `QDialogButtonBox(int)` picks the `Qt.Orientation` overload:
-  no buttons. `python -m pythonqtside.tooling.flags --echopy ../fontlab-echopy`
+  no buttons. `uv run --no-sync python -m pythonqtside.tooling.flags --echopy ../fontlab-echopy`
   writes `_flags.json` (12 positions on 10 methods,
   e.g. the QDialogButtonBox constructor and `QMessageBox.question`), where a flags
   parameter competes with an enum overload of the same arity. There a plain int, or
@@ -261,13 +259,16 @@ each one:
   crashing. A killed QProcess counts as stopped when its state is NotRunning
   (`waitForFinished` returns false after `errorOccurred(Crashed)`).
 
-## Unchanged-app fixtures (R036)
+## Unchanged-app fixtures
 
 `examples/fixtures/` holds seven owned PySide2 apps: a form, custom
 signals/slots/properties with an event filter and virtual overrides, a table model
 with an editable spin-box delegate, a Designer `.ui` form loaded by QUiLoader,
 QPainter driven by mouse and key events, QTimer with QProcess success/error/cancel,
-and a delete-on-close child dialog reopened. Run them in FontLab:
+and a delete-on-close child dialog reopened. With sibling pythonqtside, Echopy and
+Remopy checkouts, run the driver from Remopy's environment. It connects to a
+running FontLab with external MCP clients enabled. The full suite uses POSIX
+commands in its process fixture.
 
 ```sh
 cd ../fontlab-remopy
@@ -279,22 +280,19 @@ Each stage is one short `run_python` call; waits happen on the host side so
 FontLab's event loop delivers process output, queued delegate commits and deferred
 deletion. The command prints a JSON report and exits 1 if any check fails.
 
-The owned-font fixture (`font_edit/`, driver `run_native_font.py`, mutating) also
-passes: an unchanged PySide2 panel sets `.notdef`'s advance width in a font FontLab
-created for the run; Edit > Undo and Redo, `save_font`, an independent VFJ parse and
-reopen all agree (evidence `pqs-g04/font-edit/receipt.json`). `fontlab.CurrentGlyph()`
+In the owned-font fixture (`examples/fixtures/font_edit/`, driven by
+`examples/fixtures/run_native_font.py`), a PySide2 panel changes `.notdef`'s advance
+width in a disposable font. The historical check verified Edit > Undo and Redo,
+saving, an independent VFJ parse and reopening. `fontlab.CurrentGlyph()`
 is `None` without a glyph window, so the panel uses the workspace's current package.
 
-All seven run unchanged in FontLab 9.0.9780 (evidence `pqs-g04/fixtures/run7-all.json`).
-None needed a source change; the adapters above came from them: the form needed
+All seven ran unchanged in FontLab 9.0.9780. They exercised the adapters above: the form needed
 the QFlags and native-slot fixes, the timer the overload, `bytes` and QProcess-stop
 fixes, the `.ui` form the `load()` ownership, the model/view the destroyed-object
 skip. Each fixture's files are hashed before and after the run.
 
-Lifetime, measured (R035, `pqs-g04/lifetime/` and the fixtures): deleting a parent
-deletes its children; `deleteLater()` completes only after control returns to the
-event loop, not within the same `run_python` call; a wrapper of a deleted object
-raises `ValueError: Trying to call 'setText' on a destroyed QLabel object` (there
+Deleting a parent deletes its children. The event loop processes `deleteLater()`
+after the `run_python` call returns. A wrapper of a deleted object raises `ValueError: Trying to call 'setText' on a destroyed QLabel object` (there
 is no `QtCore.QPointer`; this check is the validity test). After `handle.close()`
 an emission from a still-living object reaches no app callback, owned objects are
 gone by the next call, timers stop and processes are killed. App code that still
@@ -307,12 +305,12 @@ Run an ordinary PySide2 script without editing its imports inside FontLab:
 
 ```python
 from pythonqtside import run_app
-handle = run_app("/path/to/app.py")
+handle = run_app("examples/unchanged_app/app.py")
 # The host event loop remains in control; the handle retains widgets and imports.
-handle.close()  # Idempotent, scoped to constructor-created objects from this app.
+handle.close()  # Idempotent. Cleans up this app's owned objects.
 ```
 
-`run_app(path, parent=None)` uses a private import graph for ordinary PySide2
+`run_app(path, *, parent=None)` uses a private import graph for ordinary PySide2
 imports and local `.py` files/packages, including imports from later callbacks.
 Original files remain byte-identical. `handle.reports` contains immutable original
 bytes, SHA256, filename, encoding and adapted call locations; `identity_report`
@@ -345,16 +343,15 @@ root widgets when shown or when startup finishes. All UI operations require the
 FontLab main Python thread; QtCore.QThread.currentThread is unavailable here.
 
 The owned Apache-2.0 example in `examples/unchanged_app/app.py` imports PySide2
-and has ordinary standalone startup. `examples/native_app_acceptance.py` supplies
-the external FontLab acceptance driver. Standalone fixtures exercise the algorithm;
+and has ordinary standalone startup. `examples/native_app_acceptance.py` runs the example inside FontLab.
+The fixture driver above connects from Remopy. Standalone fixtures exercise the algorithm;
 live controller verification is required before claiming host compatibility.
 
-Three standalone tests validate namespace placement and direct class/signal
-identity. Installed native checks verify QWidget/QColor placement, actual QObject
+Standalone tests validate namespace placement and class and signal identity. Installed native checks verify QWidget/QColor placement, actual QObject
 class identity, parent identity and a QObject subclass signal: connect, emit 7,
 disconnect, emit 8 delivers only 7. Deletion is scheduled on the host event loop;
 the ownership and lifetime behaviour is verified by the fixtures (see "Unchanged-app
-fixtures (R036)" above).
+fixtures" above).
 
 ```sh
 uv venv --python 3.12
@@ -363,16 +360,16 @@ uv pip install -e ".[test]" -e ../fontlab-echopy
 uv build
 ```
 
-The example uses a sibling Echopy checkout for offline tests. Versions use hatch-vcs/Git tags.
+The package requires Python 3.11 or later and `fontlab-echopy>=0.1.0`. The
+commands above use Python 3.12 and a matching sibling Echopy checkout for tests
+outside FontLab. `uv build` writes a wheel and source archive to `dist/`. Release
+versions come from Git tags through hatch-vcs.
 The factual inventory records upstream version and input SHA256 identities;
-no PySide2 runtime, implementation or documentation is redistributed. See NOTICE.
+no PySide2 runtime, implementation or documentation is redistributed. See [NOTICE](assets/NOTICE).
 
 ## Status
 
-Historical native acceptance (FontLab 9.0.9780,
-Python 3.11.6, Qt 5.15.19; evidence in the workspace
-`verification/issue-101-ecosystem/evidence/pqs-inventory/` and
-`pythonqtside-runner-sdd/`):
+Historical native acceptance used FontLab 9.0.9780, Python 3.11.6 and Qt 5.15.19.
 
 - Inventory join of the PySide2 5.15.2.1 stubs with the native PythonQt stubs, and
   exact QtCore/QtGui/QtWidgets routing (559 identities exact, 138 missing names
@@ -381,13 +378,14 @@ Python 3.11.6, Qt 5.15.19; evidence in the workspace
   host's QApplication behind a scoped proxy, immutable reports, owned cleanup.
 - Protected virtual handlers: unchanged `super().paintEvent()`/
   `super().mousePressEvent()` reach the native base.
-- Measured adapters (phases 3–3d): `(value, ok)` out-parameter results through
+- Measured adapters: `(value, ok)` out-parameter results through
   `BoolResult`, implicit enum-to-value-class conversions with arity-aware
   exclusions, cached native resolution.
 
 Unsupported: dynamic exec/eval adaptation, importlib and star imports, global
-application settings, raw-pointer helpers. Detailed phase evidence is in WORK.md.
+application settings and raw-pointer helpers.
 
 ## Documentation and acceptance boundary
 
-The compatibility guide is retained in the genuine source distribution at `src_docs/md/pythonqt-compatibility.md`. Inventory data, native fixtures, runtime routing and dependency locks are unchanged. This site performs no native fixture, inventory recapture or owner installation. Private Pages configuration and publication remain owner-held.
+The source distribution includes the [compatibility guide](pythonqt-compatibility.md).
+Private Pages configuration and publication remain owner-held.

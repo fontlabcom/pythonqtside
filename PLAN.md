@@ -4,14 +4,11 @@ this_file: PLAN.md
 
 ## Issue 271 installer qualification
 
-Integrate the independently reviewed generated installer through existing full
-repository/hook gates; verify exact-SHA CI and archives, then qualify native
-macOS/Windows use when the serialized guard is available. Preserve owner files.
-
-
-## Shared installer: remaining delivery qualification — 2026-11-15
-
-Review the exact shared-installer candidate against fresh main, run the required combined package gates, and qualify genuine release/archive/download inputs. Preserve the existing package-specific dependency and distribution contracts. Then qualify the coherent provider/consumer and Script/Extension cohort through the admitted root installer and native lane; source checks do not establish those outcomes. Keep every existing ownership, native, publication and paused-work limit.
+Review the shared installer on current main, run the required repository and
+combined package gates, and verify exact-SHA CI and downloaded archives. Qualify
+ordinary provider resolution and dependent scripts and extensions on macOS and
+Windows when serialized native testing is admitted. Preserve package contracts,
+owner files and the existing native, publication and paused-work limits.
 
 # Forward plan
 
@@ -27,7 +24,10 @@ Issue 123 implementation remains paused; its acceptance backlog below is preserv
 
 Verify current inventory/routing against the supported FontLab PythonQt binding. Keep actual overloads, properties, virtuals, enums, ownership and callbacks host/build-specific. Standalone Qt6/PySide6 tests do not add a Qt6 backend inside FontLab. Never load a second Qt binding or create QApplication in the host.
 
-Natively check the QFileDialog tuple adapter and `examples/pyside2_dialog.py` against the retained Issue201 contract. The adapter stays: live signatures measured 2026-11-10 show native pickers return `str` (and a plain tuple for `getOpenFileNames`), not `(path, filter)` pairs. Preserve the measured difference rather than assuming a PySide convention.
+Qualify the QFileDialog adapter with a real selection in
+`examples/pyside2_dialog.py` through the serialized native gate. Verify the
+selected path and empty filter. Repeat the applicable widget checks in the
+FontLab light theme and qualify the Windows fixture path.
 
 ## Artifact and cohort acceptance
 
@@ -35,7 +35,8 @@ Qualify clean genuine wheel/sdist builds, ordinary dependency resolution and ins
 
 ## Development checks
 
-Prepare a development environment with pytest and a matching Echopy package as described in README, then run `./test.sh` (`uv run --no-sync python -m pytest`). Host-targeted checks use arm64 Python 3.11; the README Python 3.12 environment is for offline development only.
+Use the README development environment for `./test.sh`. Qualify native runtime
+and installed package origins in FontLab's Python 3.11, with arm64 on Apple Silicon.
 
 ## Review, integration and cleanup
 
@@ -43,4 +44,7 @@ Use the detailed open tasks in [TODO.md](TODO.md) as the acceptance checklist. C
 
 ## Private documentation delivery gates
 
-Consume the independently reviewed source-only candidate, rebuild generated output with the actual source commit epoch, and qualify normal repository main Actions and immutable X/Y lineage. Preserve native/owner-install gates. Private Pages configuration and publication remain owner-held.
+Qualify the reviewed Markdown through the main documentation workflow. Verify
+the source commit epoch, generated-output lineage and parity, and light-theme
+menu and footer. Preserve native and owner-install gates. Private Pages
+configuration and publication remain owner-held.

@@ -2,26 +2,26 @@
 this_file: DEPENDENCIES.md
 ---
 
-## Conditional installer requirements
+## Installer requirements
 
-Only conditional installer requirements use `packaging==26.3` in an external uv-managed Python environment. FontLab itself imports only the standard library; no permanent project dependency was added. An unavailable helper fails before sibling execution.
+`install.vfpy` uses the Python standard library to load or bootstrap
+`fontlab-python-instamix`. It checks for the required preflight and installer APIs.
+The package itself declares its runtime dependencies in `pyproject.toml`.
 
 # Dependencies
 
 - `fontlab-echopy>=0.1.0`: canonical PythonQt facades (`fontlab_echopy.PythonQt.*`)
-  imported by `_routing.py`. Not published on PyPI: install it from the workspace
-  wheel together with this package.
-- Native PythonQt: provided by FontLab 9 (Qt 5.15, Python 3.11), never replaced by
-  another Qt binding; no QApplication is created.
+  imported by `_routing.py`. For development, use a matching source checkout
+  or install its wheel alongside this package.
+- Python 3.11 or later for the package. FontLab 9 supplies native PythonQt
+  (Qt 5.15, Python 3.11) and the existing QApplication.
 - PySide2 5.15.2.1: reference metadata only. The SHA-verified wheel's stubs give API
   names, keyword tables and constructor arities. It is never imported or installed:
   its wheels require Python \<3.11.
 - Python standard library ast/zipfile/hashlib/json: inventory extraction, identity
   verification, deterministic JSON.
-- hatchling/hatch-vcs: wheel/sdist and Git-tag versions. pytest: tests.
-
-Re-evaluated 2026-10-15 (R046): no new runtime dependency is needed. Qt.py and
-similar shims target real Qt bindings and cannot run on PythonQt.
+- `hatchling>=1.27` and `hatch-vcs>=0.4` build wheels and source archives with
+  Git-tag versions. `pytest>=8` is the test extra.
 
 ## Documentation build
 
