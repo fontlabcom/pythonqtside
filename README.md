@@ -2,43 +2,11 @@
 this_file: README.md
 ---
 
-## Install in FontLab
-
-To install into FontLab 9, open `install.vfpy` from a checkout in FontLab
-(double-click it or drop it onto FontLab), then restart FontLab. The file is a
-short stub that hands the work to
-[fontlab-instamix](https://github.com/fontlabcom/fontlab-python-instamix); if
-instamix is not installed yet, the stub installs it from PyPI first. Instamix
-installs the package into FontLab's own `site-packages` and records the install
-under the extension id `com.fontlab.pythonqtside`.
-
-## Development status — 2026-11-05
-
-Canonical source inspected for this proposal: `1af6f8bd2d54`. This is a dated source observation, not an installed or native acceptance claim.
-
-Keep inventories and routing matched to actual PythonQt/Echopy captures; never infer native Qt 6 support from standalone PySide6 tests.
-
-Qualify QFileDialog tuple adaptation, overloads, properties, virtuals and ownership in the actual host, plus genuine artifacts and ordinary dependency resolution.
-
-## Repository and development
-
-`src/pythonqtside/` contains namespace routing and inventory tooling; `examples/` supplies compatibility demonstrations; `tests/` checks routing; `src_docs/md/pythonqt-compatibility.md` defines supported and unsupported behavior.
-
-Prepare a development environment with pytest and a matching Echopy package as described in README, then run `./test.sh` (`uv run --no-sync python -m pytest`). Host-targeted checks use arm64 Python 3.11; the README Python 3.12 environment is for offline development only.
-
-Keep runtime, ordinary installed artifacts, native workflows and published documentation as separate acceptance results. Track open checks in [TODO.md](TODO.md), the implementation route in [PLAN.md](PLAN.md), and dated evidence in [CHANGELOG.md](CHANGELOG.md).
-
-## Documentation source and build
-
-The product guide starts at [src_docs/md/index.md](src_docs/md/index.md). Build with the separate hash-locked docs environment and `sh src_docs/build.sh`; run `python -m unittest discover -s tests_docs -v`. Every main commit qualifies source/output identity and byte parity. Private Pages configuration and publication remain owner-held.
-
 # Pythonqtside
 
-`pythonqtside` supplies inventory-based Qt5 namespace routing for FontLab PythonQt.
-What runs unchanged, what is adapted and what is not supported is listed in the
-[compatibility guide](src_docs/md/pythonqt-compatibility.md); completed work is in
-[CHANGELOG.md](CHANGELOG.md). This package never imports or installs a second Qt
-binding or creates a QApplication.
+Use PySide2 widget names in FontLab 9.1 or later, or run an existing PySide2
+script with `run_app`. Pythonqtside uses FontLab's PythonQt classes and event loop
+without loading a second Qt binding or creating another QApplication.
 
 ```python
 from pythonqtside import QtCore, QtGui, QtWidgets
@@ -63,7 +31,14 @@ the native combined Qt namespace are available. Missing members raise
 AttributeError. Outside FontLab, Echopy's documentation declarations may load;
 constructing native classes raises NativeUnavailable. Names alone do not imply
 PySide-compatible callable properties, enums, overloads, ownership or callbacks.
-Those differences, full application ports and Qt6 are separately planned.
+The adapters cover selected calls only. Qt6 is unsupported.
+
+## Install in FontLab
+
+Open the checkout's `install.vfpy` in FontLab 9.1 or later, then restart FontLab.
+The installer uses [Instamix](https://github.com/fontlabcom/fontlab-python-instamix)
+to install Pythonqtside and its dependencies in FontLab's Python environment.
+It fetches Instamix from PyPI if needed. The extension ID is `com.fontlab.pythonqtside`.
 
 ## Reproducible inventory
 
@@ -83,7 +58,7 @@ the wheel. The report is 3,607,692 bytes. The widget list changed from 200 to 19
 `Object` is an empty stub helper; `QAccessibleWidget`, `QColormap`,
 `QStyleOptionComplex` and `QTreeWidgetItemIterator` also have no native match.
 
-The supplied `_provenance.json` records no host versions: `fontlab_version`,
+Echopy's provenance omits `native_host`, so in `_inventory.json` `fontlab_version`,
 `python_version` and `qt_version` are explicitly `null`. Nested native enum types
 are opaque; their membership remains unknown. Extra uppercase native attributes
 are labelled enum candidates, not confirmed values. Constructor shapes describe
@@ -96,7 +71,7 @@ unknown names. Native verification remains the orchestrator's gate.
 
 `python -m pythonqtside.tooling.differences` reads only `_inventory.json` and
 writes two deterministic files: the report
-[`_differences.json`](src/pythonqtside/_differences.json) (241,816 bytes) and
+[`_differences.json`](src/pythonqtside/_differences.json) and
 the small runtime table
 [`_out_parameters.json`](src/pythonqtside/_out_parameters.json) (9,916 bytes),
 which is the only file the out-parameter adapter loads. The report covers four categories for
@@ -143,8 +118,10 @@ every native overload declares one bool out-parameter (`ok`, `invertible` or
   the `BoolResult` goes into the slot and `None` follows it as `flags`. Only an
   explicit `BoolResult` argument marks a call as PythonQt style.
 
-Unsupported methods keep native behavior, each with a recorded reason: 106 lack a
-native method, 112 return several values or no flag (`getRgb`,
+The generic adapter excludes 220 methods. A separate adapter returns
+`(path, "")` or `(paths, "")` for the three QFileDialog file pickers because
+PythonQt cannot report the selected filter. Of the 220 methods,
+106 lack a native method, 112 return several values or no flag (`getRgb`,
 `QFileDialog.getOpenFileName`), 1 is ambiguous and 1 contradicts its stub.
 `QHostAddress.toIPv4Address` also has a same-arity PySide2 overload that returns
 a plain int. `QFontDialog.getFont` is annotated `(QFont, bool)`, but PySide2
@@ -161,8 +138,7 @@ raises "wrong arguments: (30,)", and `QTcpServer().listen(QHostAddress.LocalHost
 finds no overload. Passing `QEasingCurve(...)` or `QHostAddress(...)` works.
 
 `python -m pythonqtside.tooling.conversions --echopy ../fontlab-echopy` writes
-[`_implicit_conversions.json`](src/pythonqtside/_implicit_conversions.json)
-(34,888 bytes). `_inventory.json` keeps parameter names but no annotations, so
+[`_implicit_conversions.json`](src/pythonqtside/_implicit_conversions.json). `_inventory.json` keeps parameter names but no annotations, so
 the command reads the PySide2 wheel stubs and native stubs that the inventory
 pins. It stops if any SHA256 differs from the inventory's `inputs`, and takes
 class routing and native enum layout from the inventory.
@@ -243,7 +219,7 @@ QLineEdit, QVBoxLayout, QColor, QSize, `setText`, `resize`, `setProperty` and th
 static `QColor.fromRgb`; workspace evidence `pqs-g04/probe_keywords.json`).
 
 `python -m pythonqtside.tooling.keywords --echopy ../fontlab-echopy` writes
-[`_keywords.json`](src/pythonqtside/_keywords.json) (805,916 bytes) from the
+[`_keywords.json`](src/pythonqtside/_keywords.json) from the
 pinned PySide2 and native stubs, verified against the inventory's SHA256 inputs.
 It lists the PySide2 parameter names of every constructor and method overload of
 the 535 routed classes, and 450 gap defaults: Qt 5.15 declaration defaults quoted
@@ -394,8 +370,8 @@ Dynamic exec/eval strings receive no call adaptation. `importlib` imports,
 namespace packages, star imports and nonlocal plugin discovery are not supported.
 These limits are recorded; this runner does not establish whole PySide2 compatibility.
 
-Only native QObject results from constructors are owned. Arbitrary native API
-returns are borrowed. Cleanup disconnects tracked native signal callbacks, stops
+The runner owns native QObjects it constructs and widgets returned by
+`QUiLoader.load()`. Other native API results are borrowed. Cleanup disconnects tracked native signal callbacks, stops
 timers and terminates supported processes/threads, then schedules owned graph
 roots for deletion. Process/thread waits are bounded to 1000 ms each; work that
 fails to stop and its owned ancestors stay retained, with deletion withheld and
@@ -418,20 +394,18 @@ fixtures (R036)" above).
 
 ```sh
 uv venv --python 3.12
-uv pip install --no-deps -e .
-uv pip install pytest
+uv pip install -e ".[test]" -e ../fontlab-echopy
 ./test.sh
 uv build
 ```
 
-Install fontlab-echopy alongside this package. Versions use hatch-vcs/Git tags.
+The example uses a sibling Echopy checkout for offline tests. Versions use hatch-vcs/Git tags.
 The factual inventory records upstream version and input SHA256 identities;
 no PySide2 runtime, implementation or documentation is redistributed. See NOTICE.
 
 ## Status
 
-Released as v0.2.0 (RELEASE.md): importable routed namespace for `fly.qs` and the
-compatibility plan. Since then (unreleased, natively accepted in FontLab 9.0.9780,
+Historical native acceptance (FontLab 9.0.9780,
 Python 3.11.6, Qt 5.15.19; evidence in the workspace
 `verification/issue-101-ecosystem/evidence/pqs-inventory/` and
 `pythonqtside-runner-sdd/`):

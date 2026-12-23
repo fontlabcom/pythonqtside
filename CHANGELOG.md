@@ -2,6 +2,10 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — PythonQt compatibility
+
+Restored reproducible adapter JSON without changing values, corrected the setup and file picker guides, and retired the old runner plan and duplicate tasks.
+
 ## 2026-11-18 — Issue 271 installer source alignment
 
 The generated installer matches the reviewed Instamix 1.0.18 template: it requires

@@ -22,7 +22,7 @@ the wheel. The report is 3,607,692 bytes. The widget list changed from 200 to 19
 `Object` is an empty stub helper; `QAccessibleWidget`, `QColormap`,
 `QStyleOptionComplex` and `QTreeWidgetItemIterator` also have no native match.
 
-The supplied `_provenance.json` records no host versions: `fontlab_version`,
+Echopy's provenance omits `native_host`, so in `_inventory.json` `fontlab_version`,
 `python_version` and `qt_version` are explicitly `null`. Nested native enum types
 are opaque; their membership remains unknown. Extra uppercase native attributes
 are labelled enum candidates, not confirmed values. Constructor shapes describe
@@ -35,7 +35,7 @@ unknown names. Native verification remains the orchestrator's gate.
 
 `python -m pythonqtside.tooling.differences` reads only `_inventory.json` and
 writes two deterministic files: the report
-`_differences.json` (241,816 bytes) and
+`_differences.json` and
 the small runtime table
 `_out_parameters.json` (9,916 bytes),
 which is the only file the out-parameter adapter loads. The report covers four categories for
@@ -82,8 +82,10 @@ every native overload declares one bool out-parameter (`ok`, `invertible` or
   the `BoolResult` goes into the slot and `None` follows it as `flags`. Only an
   explicit `BoolResult` argument marks a call as PythonQt style.
 
-Unsupported methods keep native behavior, each with a recorded reason: 106 lack a
-native method, 112 return several values or no flag (`getRgb`,
+The generic adapter excludes 220 methods. A separate adapter returns
+`(path, "")` or `(paths, "")` for the three QFileDialog file pickers because
+PythonQt cannot report the selected filter. Of the 220 methods,
+106 lack a native method, 112 return several values or no flag (`getRgb`,
 `QFileDialog.getOpenFileName`), 1 is ambiguous and 1 contradicts its stub.
 `QHostAddress.toIPv4Address` also has a same-arity PySide2 overload that returns
 a plain int. `QFontDialog.getFont` is annotated `(QFont, bool)`, but PySide2
@@ -100,8 +102,7 @@ raises "wrong arguments: (30,)", and `QTcpServer().listen(QHostAddress.LocalHost
 finds no overload. Passing `QEasingCurve(...)` or `QHostAddress(...)` works.
 
 `python -m pythonqtside.tooling.conversions --echopy ../fontlab-echopy` writes
-`_implicit_conversions.json`
-(34,888 bytes). `_inventory.json` keeps parameter names but no annotations, so
+`_implicit_conversions.json`. `_inventory.json` keeps parameter names but no annotations, so
 the command reads the PySide2 wheel stubs and native stubs that the inventory
 pins. It stops if any SHA256 differs from the inventory's `inputs`, and takes
 class routing and native enum layout from the inventory.
@@ -182,7 +183,7 @@ QLineEdit, QVBoxLayout, QColor, QSize, `setText`, `resize`, `setProperty` and th
 static `QColor.fromRgb`; workspace evidence `pqs-g04/probe_keywords.json`).
 
 `python -m pythonqtside.tooling.keywords --echopy ../fontlab-echopy` writes
-`_keywords.json` (805,916 bytes) from the
+`_keywords.json` from the
 pinned PySide2 and native stubs, verified against the inventory's SHA256 inputs.
 It lists the PySide2 parameter names of every constructor and method overload of
 the 535 routed classes, and 450 gap defaults: Qt 5.15 declaration defaults quoted
@@ -333,8 +334,8 @@ Dynamic exec/eval strings receive no call adaptation. `importlib` imports,
 namespace packages, star imports and nonlocal plugin discovery are not supported.
 These limits are recorded; this runner does not establish whole PySide2 compatibility.
 
-Only native QObject results from constructors are owned. Arbitrary native API
-returns are borrowed. Cleanup disconnects tracked native signal callbacks, stops
+The runner owns native QObjects it constructs and widgets returned by
+`QUiLoader.load()`. Other native API results are borrowed. Cleanup disconnects tracked native signal callbacks, stops
 timers and terminates supported processes/threads, then schedules owned graph
 roots for deletion. Process/thread waits are bounded to 1000 ms each; work that
 fails to stop and its owned ancestors stay retained, with deletion withheld and
@@ -357,20 +358,18 @@ fixtures (R036)" above).
 
 ```sh
 uv venv --python 3.12
-uv pip install --no-deps -e .
-uv pip install pytest
+uv pip install -e ".[test]" -e ../fontlab-echopy
 ./test.sh
 uv build
 ```
 
-Install fontlab-echopy alongside this package. Versions use hatch-vcs/Git tags.
+The example uses a sibling Echopy checkout for offline tests. Versions use hatch-vcs/Git tags.
 The factual inventory records upstream version and input SHA256 identities;
 no PySide2 runtime, implementation or documentation is redistributed. See NOTICE.
 
 ## Status
 
-Released as v0.2.0 (RELEASE.md): importable routed namespace for `fly.qs` and the
-compatibility plan. Since then (unreleased, natively accepted in FontLab 9.0.9780,
+Historical native acceptance (FontLab 9.0.9780,
 Python 3.11.6, Qt 5.15.19; evidence in the workspace
 `verification/issue-101-ecosystem/evidence/pqs-inventory/` and
 `pythonqtside-runner-sdd/`):
@@ -391,4 +390,4 @@ application settings, raw-pointer helpers. Detailed phase evidence is in WORK.md
 
 ## Documentation and acceptance boundary
 
-The compatibility guide is retained in the genuine source distribution at `src_docs/md/pythonqt-compatibility.md`. Historical embedded-app planning remains outside authored website inputs and distributions. Inventory data, native fixtures, runtime routing and dependency locks are unchanged. This site performs no native fixture, inventory recapture or owner installation. Private Pages configuration and publication remain owner-held.
+The compatibility guide is retained in the genuine source distribution at `src_docs/md/pythonqt-compatibility.md`. Inventory data, native fixtures, runtime routing and dependency locks are unchanged. This site performs no native fixture, inventory recapture or owner installation. Private Pages configuration and publication remain owner-held.

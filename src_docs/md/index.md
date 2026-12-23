@@ -4,11 +4,9 @@ this_file: src_docs/md/index.md
 
 # Pythonqtside
 
-`pythonqtside` supplies inventory-based Qt5 namespace routing for FontLab PythonQt.
-What runs unchanged, what is adapted and what is not supported is listed in the
-[compatibility guide](pythonqt-compatibility.md); completed work is in
-[CHANGELOG.md](https://github.com/fontlabcom/pythonqtside/blob/a09947183354ddb1475a903cec744e8545505ce6/CHANGELOG.md). This package never imports or installs a second Qt
-binding or creates a QApplication.
+Use PySide2 widget names in FontLab 9.1 or later, or run an existing PySide2
+script with `run_app`. Pythonqtside uses FontLab's PythonQt classes and event loop
+without loading a second Qt binding or creating another QApplication.
 
 ```python
 from pythonqtside import QtCore, QtGui, QtWidgets
@@ -33,7 +31,7 @@ the native combined Qt namespace are available. Missing members raise
 AttributeError. Outside FontLab, Echopy's documentation declarations may load;
 constructing native classes raises NativeUnavailable. Names alone do not imply
 PySide-compatible callable properties, enums, overloads, ownership or callbacks.
-Those differences, full application ports and Qt6 are separately planned.
+The adapters cover selected calls only. Qt6 is unsupported.
 
 ## Documentation map
 

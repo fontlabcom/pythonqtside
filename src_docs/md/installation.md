@@ -4,6 +4,11 @@ this_file: src_docs/md/installation.md
 
 # Installation
 
-FontLab uses native PythonQt/Qt5 on arm64 Python 3.11. Offline Python 3.12 development and standalone Qt6 observations do not establish native support. Pythonqtside never imports or installs a second Qt binding or creates QApplication.
+## Install in FontLab
 
-Installation commands are retained under [development and limits](development-and-limits.md#running-existing-applications); basic package usage is in the [overview](index.md). Use a matching Echopy package; ordinary wheel installation and native host installation are separate acceptance surfaces. The source installer remains unchanged.
+Open the checkout's `install.vfpy` in FontLab 9.1 or later, then restart FontLab.
+The installer uses [Instamix](https://github.com/fontlabcom/fontlab-python-instamix)
+to install Pythonqtside and its dependencies in FontLab's Python environment.
+It fetches Instamix from PyPI if needed. The extension ID is `com.fontlab.pythonqtside`.
+
+See the [overview](index.md) for a first script and [development and limits](development-and-limits.md#running-existing-applications) for offline tests.
