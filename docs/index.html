@@ -499,17 +499,14 @@
 
 
 <h1 id="pythonqtside">Pythonqtside</h1>
-<p><code>pythonqtside</code> supplies inventory-based Qt5 namespace routing for FontLab PythonQt.
-What runs unchanged, what is adapted and what is not supported is listed in the
-<a href="pythonqt-compatibility/">compatibility guide</a>; completed work is in
-<a href="https://github.com/fontlabcom/pythonqtside/blob/a09947183354ddb1475a903cec744e8545505ce6/CHANGELOG.md">CHANGELOG.md</a>. This package never imports or installs a second Qt
-binding or creates a QApplication.</p>
+<p>Use PySide2 widget names in FontLab 9 with PythonQt, or run an existing PySide2
+script with <code>run_app</code>. Pythonqtside uses FontLab's PythonQt classes and event loop
+without loading a second Qt binding or creating another QApplication.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pythonqtside</span><span class="w"> </span><span class="kn">import</span> <span class="n">QtCore</span><span class="p">,</span> <span class="n">QtGui</span><span class="p">,</span> <span class="n">QtWidgets</span>
 <span class="n">widget</span> <span class="o">=</span> <span class="n">QtWidgets</span><span class="o">.</span><span class="n">QWidget</span><span class="p">()</span>  <span class="c1"># Inside FontLab: the original native QWidget.</span>
 </code></pre></div>
-<p><strong>Compatibility guide:</strong> <a href="pythonqt-compatibility/">src_docs/md/pythonqt-compatibility.md</a> lists what
-runs unchanged, what is adapted, what is not supported, and the native acceptance
-command.</p>
+<p>The <a href="pythonqt-compatibility/">PySide2 compatibility guide</a> lists supported calls,
+adapters, limits and native checks.</p>
 <p>Namespaces load lazily through fontlab-echopy. QtWidgets exposes the 195 native
 classes in the verified PySide2 5.15.2.1 intersection. Each known PySide2 name
 routes to its joined native module, including QtCore models found in QtGui;
@@ -519,13 +516,14 @@ QObject uses QtCore's native class when present,
 otherwise the actual PythonQt.private.QObject. Signals, slots and properties are
 routed directly; no fake binding objects are supplied.</p>
 <p>QtCore, QtGui, QtWidgets, QtNetwork, QtOpenGL, QtSvg, QtUiTools, QtXmlPatterns and
-the native combined Qt namespace are available. Missing members raise
+Qt (the native combined namespace) are available. Missing members raise
 AttributeError. Outside FontLab, Echopy's documentation declarations may load;
 constructing native classes raises NativeUnavailable. Names alone do not imply
 PySide-compatible callable properties, enums, overloads, ownership or callbacks.
-Those differences, full application ports and Qt6 are separately planned.</p>
+The adapters cover selected calls only. Qt6 is unsupported.</p>
 <h2 id="documentation-map">Documentation map</h2>
-<p>Read <a href="installation/">installation</a>, the <a href="pythonqt-compatibility/">complete PythonQt compatibility guide</a>, <a href="development-and-limits/">development and limits</a>, and <a href="licence/">licence</a>.</p>
+<p>Read <a href="installation/">installation</a>, <a href="development-and-limits/">development and limits</a>,
+and the <a href="licence/">licence</a>.</p>
 
 
 
