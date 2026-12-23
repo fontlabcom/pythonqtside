@@ -14,6 +14,7 @@ Restored reproducible adapter JSON without changing values, corrected the setup 
   argument mapping with test doubles.
 - Recorded the shared installer source integration already present on main
   (`a9cf4d3`). Kept delivery and native qualification open.
+- `install.vfpy` now updates Instamix to 1.0.21 or later, which never deletes the user’s own links or folders.
 
 ## 2026-11-18 — Issue 271 installer source alignment
 

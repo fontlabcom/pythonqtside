@@ -5,7 +5,8 @@ this_file: DEPENDENCIES.md
 ## Installer requirements
 
 `install.vfpy` uses the Python standard library to load or bootstrap
-`fontlab-python-instamix`. It checks for the required preflight and installer APIs.
+`fontlab-python-instamix`. The minimum release is 1.0.21. The stub checks for the
+required preflight and installer APIs.
 The package itself declares its runtime dependencies in `pyproject.toml`.
 
 # Dependencies

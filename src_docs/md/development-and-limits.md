@@ -388,4 +388,4 @@ application settings and raw-pointer helpers.
 ## Documentation and acceptance boundary
 
 The source distribution includes the [compatibility guide](pythonqt-compatibility.md).
-Private Pages configuration and publication remain owner-held.
+The [documentation site](https://code.fontlab.com/pythonqtside/) is public.

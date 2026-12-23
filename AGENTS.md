@@ -76,11 +76,11 @@ CHANGELOG. Keep implemented-only native/artifact checks open in TODO. Issue 123
 remains paused; no instruction here authorizes driving the owner's FontLab,
 installing into its user folder or publishing a site.
 
-## Private source/build-only documentation
+## Published documentation
 
 Author pages under `src_docs/md`. Run `sh src_docs/build.sh` with the separate
 Python 3.13 environment from `src_docs/requirements.txt` on PATH. The script runs
-a strict ProperDocs build. Generated `docs` is immutable output. The main workflow qualifies direct source/output lineage and full ignored-output parity. Twelve private P/L operations remain owner-held; no Pages request or permission belongs here. Preserve runtime sources and native boundaries.
+a strict ProperDocs build. Generated `docs` is immutable output. The main workflow verifies source-to-output lineage and build parity. Check the [published site](https://code.fontlab.com/pythonqtside/). Preserve runtime sources and native boundaries.
 
 ## Integration rounds
 

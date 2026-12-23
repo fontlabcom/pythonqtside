@@ -9,7 +9,7 @@ The repository Apache 2.0 licence and each retained component notice apply to th
 - [LICENSE](assets/LICENSE) — exact retained legal bytes.
 - [NOTICE](assets/NOTICE) — exact retained legal bytes.
 
-The NOTICE and root Apache licence remain exact. Native Qt, PythonQt and FontLab are separate components; this compatibility layer does not grant rights to those runtimes. No inventory implementation or private planning body is published by this site.
+The NOTICE and root Apache licence remain exact. Native Qt, PythonQt and FontLab are separate components; this compatibility layer does not grant rights to those runtimes. The site excludes the inventory implementation and project plans.
 
 ## Current English browser payload
 

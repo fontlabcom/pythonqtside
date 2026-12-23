@@ -12,7 +12,8 @@ retained generated site.
 
 Earlier records cover the installer smoke checks and the host-free wheel checks.
 Current native and installed checks, Windows and light-theme checks, release
-archives, main documentation CI and publication remain open. See [TODO.md](TODO.md).
+CI, GitHub release archives, PyPI publication, main documentation CI and checks
+of the published site remain open. See [TODO.md](TODO.md).
 
 ## 2026-11-18 — Issue 271 generated installer candidate
 

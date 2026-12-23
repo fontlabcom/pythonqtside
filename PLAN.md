@@ -8,7 +8,7 @@ Review the shared installer on current main, run the required repository and
 combined package gates, and verify exact-SHA CI and downloaded archives. Qualify
 ordinary provider resolution and dependent scripts and extensions on macOS and
 Windows when serialized native testing is admitted. Preserve package contracts,
-owner files and the existing native, publication and paused-work limits.
+owner files and the existing native and paused-work limits.
 
 # Forward plan
 
@@ -16,7 +16,7 @@ owner files and the existing native, publication and paused-work limits.
 
 Prioritize concrete namespace, overload and dialog adaptation failures seen by App/Glyport consumers. Keep inventories aligned with matching Echopy captures and native PythonQt; preserve object ownership and the measured QFileDialog behavior without adding another Qt binding.
 
-Use small smoke checks and focused regressions for changed behavior and package boundaries. Keep the existing detailed acceptance tasks for a later testing pass; mandatory delivery hooks and current holds remain in force.
+Use small smoke checks and focused regressions for changed behavior and package boundaries. Keep the detailed acceptance tasks for a later testing pass. The pre-push gate runs the repository tests and a lint check.
 
 Issue 123 implementation remains paused; its acceptance backlog below is preserved, not resumed. Keep qualified Issue 207 candidates distinct from canonical source, ordinary installed artifacts, native acceptance and publication. Issue 210 defines the future plugin split; Issue 211 retains follow-up checks. The owner corrected the preparation catalogue reference to Issue 214.
 
@@ -40,11 +40,11 @@ and installed package origins in FontLab's Python 3.11, with arm64 on Apple Sili
 
 ## Review, integration and cleanup
 
-Use the detailed open tasks in [TODO.md](TODO.md) as the acceptance checklist. Complete one scoped MVP, then run the exact repository checks and unchanged 80% gate for each complete changed production module. Keep source, genuine artifacts, ordinary origins and native behavior separate. Obtain independent review before a milestone commit/push and verify the actual remote head. Reconcile concurrent source and all callers before main integration. Preserve recovery/unique work and fresh owner/worktree attachments before obsolete branch/file cleanup. Update TODO/PLAN and record only scoped verified results in CHANGELOG. Do not drive the owner's FontLab, install into its user folder or publish a site from this proposal.
+Use the detailed open tasks in [TODO.md](TODO.md) as the acceptance checklist. Complete one scoped MVP, then run the exact repository checks and unchanged 80% gate for each complete changed production module. Keep source, genuine artifacts, ordinary origins and native behavior separate. Obtain independent review before a milestone commit/push and verify the actual remote head. Reconcile concurrent source and all callers before main integration. Preserve recovery/unique work and fresh owner/worktree attachments before obsolete branch/file cleanup. Update TODO/PLAN and record only scoped verified results in CHANGELOG. Do not drive the owner's FontLab or install into its user folder from this proposal.
 
-## Private documentation delivery gates
+## Published documentation checks
 
 Qualify the reviewed Markdown through the main documentation workflow. Verify
-the source commit epoch, generated-output lineage and parity, and light-theme
-menu and footer. Preserve native and owner-install gates. Private Pages
-configuration and publication remain owner-held.
+the source commit epoch, generated-output lineage and parity. Check the
+light-theme menu and footer on the [published site](https://code.fontlab.com/pythonqtside/).
+Preserve native and owner-install gates.
