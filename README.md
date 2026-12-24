@@ -381,8 +381,8 @@ FontLab main Python thread; QtCore.QThread.currentThread is unavailable here.
 
 The owned Apache-2.0 example in `examples/unchanged_app/app.py` imports PySide2
 and has ordinary standalone startup. `examples/native_app_acceptance.py` runs the example inside FontLab.
-The fixture driver above connects from Remopy. Standalone fixtures exercise the algorithm;
-live controller verification is required before claiming host compatibility.
+The fixture driver above connects from Remopy. Standalone fixtures exercise the algorithm only; they do not show behaviour
+inside FontLab.
 
 Standalone tests validate namespace placement and class and signal identity. Installed native checks verify QWidget/QColor placement, actual QObject
 class identity, parent identity and a QObject subclass signal: connect, emit 7,

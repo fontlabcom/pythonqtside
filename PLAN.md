@@ -4,10 +4,9 @@ this_file: PLAN.md
 
 ## Issue 271 installer qualification
 
-Review the shared installer on current main, run the required repository and
-combined package gates, and verify exact-SHA CI and downloaded archives. Qualify
-ordinary provider resolution and dependent scripts and extensions on macOS and
-Windows when serialized native testing is admitted. Preserve package contracts,
+Get an independent review of the shared installer. Qualify ordinary provider
+resolution and dependent scripts and extensions on macOS and
+Windows. Preserve package contracts,
 owner files and the existing native and paused-work limits.
 
 # Forward plan
@@ -18,14 +17,14 @@ Prioritize concrete namespace, overload and dialog adaptation failures seen by A
 
 Use small smoke checks and focused regressions for changed behavior and package boundaries. Keep the detailed acceptance tasks for a later testing pass. The pre-push gate runs the repository tests and a lint check.
 
-Issue 123 implementation remains paused; its acceptance backlog below is preserved, not resumed. Keep qualified Issue 207 candidates distinct from canonical source, ordinary installed artifacts, native acceptance and publication. Issue 210 defines the future plugin split; Issue 211 retains follow-up checks. The owner corrected the preparation catalogue reference to Issue 214.
+Issue 123 implementation remains paused; its acceptance backlog below is preserved, not resumed. Keep qualified Issue 207 candidates distinct from canonical source, ordinary installed artifacts, native acceptance and publication. Issue 210 defines the future plugin split; Issue 211 retains follow-up checks.
 
 ## Native compatibility
 
 Verify current inventory/routing against the supported FontLab PythonQt binding. Keep actual overloads, properties, virtuals, enums, ownership and callbacks host/build-specific. Standalone Qt6/PySide6 tests do not add a Qt6 backend inside FontLab. Never load a second Qt binding or create QApplication in the host.
 
 Qualify the QFileDialog adapter with a real selection in
-`examples/pyside2_dialog.py` through the serialized native gate. Verify the
+`examples/pyside2_dialog.py` with one native run at a time. Verify the
 selected path and empty filter. Repeat the applicable widget checks in the
 FontLab light theme and qualify the Windows fixture path.
 
@@ -44,7 +43,4 @@ Use the detailed open tasks in [TODO.md](TODO.md) as the acceptance checklist. C
 
 ## Published documentation checks
 
-Qualify the reviewed Markdown through the main documentation workflow. Verify
-the source commit epoch, generated-output lineage and parity. Check the
-light-theme menu and footer on the [published site](https://code.fontlab.com/pythonqtside/).
-Preserve native and owner-install gates.
+Check the light-theme menu and footer on the [published site](https://code.fontlab.com/pythonqtside/).

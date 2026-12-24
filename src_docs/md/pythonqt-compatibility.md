@@ -13,9 +13,8 @@ PySide2 code run there in two ways:
   PySide2 module names, and `pythonqtside.compat` offers the adapters one call at
   a time (`pyside_method`, `pyside_construct`).
 
-Every "adapted" row was measured in FontLab 9.0.9780 first; evidence lives in the
-workspace under `verification/issue-101-ecosystem/evidence/` (`pqs-inventory/`,
-`pqs-g04/`).
+Every "adapted" row was measured in FontLab 9.0.9780 first. The measurement
+files are not part of this repository.
 
 ## What works
 

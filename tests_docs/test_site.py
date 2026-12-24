@@ -241,7 +241,7 @@ class SiteTests(unittest.TestCase):
         )
         self.assertEqual(
             hashlib.sha256(guide).hexdigest(),
-            "e27dc9b83374a1f90f5320814a16af2d3baac4a7bfe1b5fb9e8db8b88f435297",
+            "84417b9623ce49792861f4dbba79695145c78a4a7dbf1e9502206816d6668821",
         )
         self.assertFalse((SITE / "superpowers").exists())
         self.assertNotIn(

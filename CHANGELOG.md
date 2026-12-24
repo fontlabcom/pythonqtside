@@ -2,6 +2,17 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.1.21 — 2026-12-24
+
+- Rewrote the agent guide and cleaned TODO and PLAN to the open work.
+- The compatibility page no longer points to measurement files that are not part of the repository.
+- Confirmed that the 1.1.19 release is on GitHub and PyPI and that the SHA-256 digests of the two distributions match. Removed that open task.
+- Moved the standing gate, review and remote-head steps into the agent guide. The documentation workflow passed for 1.1.19.
+
+## 1.1.20 — 2026-12-23
+
+- Rebuilt the generated site.
+
 ## 1.1.19 — 2026-12-23
 
 ### 2026-12-23 — PythonQt compatibility
