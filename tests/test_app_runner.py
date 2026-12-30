@@ -1072,7 +1072,7 @@ class Child(Base):
     def value(self):
         own = 11
         execute("extra = 13")
-        return super().value(), alias()['own'], evaluate('own + 1'), vars()['extra'], 'own' in dir(), globals()['ordinary'] is ordinary
+        return super().value(), alias()['own'], evaluate('own + 1'), vars().get('extra'), 'own' in dir(), globals()['ordinary'] is ordinary
 result = Child().value()
 ordinary_result = ordinary(23)
 """,
@@ -1082,7 +1082,9 @@ ordinary_result = ordinary(23)
         handle.namespace["ordinary"] is trap
         and handle.namespace["ordinary_result"] == 23
     )
-    assert handle.namespace["result"] == (9, 11, 12, 13, True, True), (
+    # Since Python 3.13 (PEP 667) exec() cannot add names to the locals of a function.
+    extra = 13 if sys.version_info < (3, 13) else None
+    assert handle.namespace["result"] == (9, 11, 12, extra, True, True), (
         "callee preparation must retain the original frame for builtin aliases"
     )
     assert not handle._connections, (
