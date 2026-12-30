@@ -8,6 +8,13 @@ dynamic = ["version"]
 description = "Native FontLab PythonQt namespace adapter and compatibility plan"
 readme = "README.md"
 requires-python = ">=3.11"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = ["fontlab-echopy>=0.1.0"]

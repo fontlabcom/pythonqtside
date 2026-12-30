@@ -112,11 +112,12 @@ The workspace `pre-push` hook runs `bash .metaswarm/quality.sh coverage REPO_DIR
 changes, looks for new lint errors and runs the tests against the neighbouring
 repositories. Keep this and every installed hook active.
 
-Release with `./publish.sh`: it runs `./release.sh` (`uvx gitnextver` for the tag,
-atomic push, clean build), then the `release.yml` workflow publishes to PyPI by
-trusted publishing. No PyPI token is needed. The tag is made before the push, so
-run the gate by hand first. Release FontLab App before a package that needs a
-newer App.
+Release with `./release.py`: `uvx gitnextver` commits and tags, `./build.py` builds the
+tag, then the branch and the tag are pushed together. Every pushed `vX.Y.Z` tag starts
+`release.yml`, which makes the GitHub release and publishes to PyPI by trusted publishing.
+No PyPI token is needed. `./publish.py` does the same and waits for PyPI; it also repeats a
+failed release. The tag is made before the push, so run the gate by hand first. Release
+FontLab App before a package that needs a newer App.
 
 Then move verified items from TODO to [CHANGELOG.md](CHANGELOG.md), update PLAN and
 continue with the next TODO item until the list is clear; owner pauses stay in force.
