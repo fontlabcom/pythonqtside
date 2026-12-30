@@ -2,7 +2,9 @@
 this_file: CHANGELOG.md
 ---
 
-## 1.1.22 — 2026-12-30
+## 1.1.23 — 2026-12-30
+
+Version 1.1.22 has a tag, but was not published: its tests failed on Python 3.13 and 3.14.
 
 - Every pushed `vX.Y.Z` tag now makes the GitHub release and publishes to PyPI. Before, a tag alone did nothing and `./publish.sh` had to start the workflow.
 - `build.py`, `release.py` and `publish.py` replace the shell scripts. `release.py` builds before it pushes, so a build that fails is not published. `publish.py` also waits for PyPI and repeats a failed release.
